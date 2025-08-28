@@ -1,0 +1,172 @@
+Project ini merupakan project backend saya yang pertama kali saya lakukan dengan rapi dan mengikuti praktik terbaik Laravel, 
+mulai dari penggunaan Eloquent Relationships, API Resource, Repository/Service Pattern, hingga Event Driven untuk modularisasi proses.
+
+- Saya belum pernah menggunakan event & queue secara baik + rapi sebelumnya. saya menggunakannya pertamakali untuk project skripsi saya tetapi itu masih berantakan sekali dan saya mengalami kesulitan.
+Pada project ini awalnya, saya ingin menerapkan queue untuk pengiriman email reset password dan notifikasi post baru. 
+Namun, saya mengalami masalah di mana listener tidak terpanggil karena konfigurasi queue dan event belum sempurna. 
+Saya belajar untuk memisahkan event dan listener, memastikan ShouldQueue diterapkan dengan benar, 
+serta menjalankan queue worker agar email bisa dikirim secara asynchronous.
+
+- Project ini merupakan project backend saya yang pertama kali saya lakukan dengan rapi dan menerapkan prinsip modular serta mendekati konsep SOLID.
+Sebelumnya, ketika saya membangun sebuah aplikasi, struktur kodenya masih berantakan dan tidak modular. 
+Semua logic selalu saya langsung masukan ke controller, tanpa memisahkan tanggung jawab antara service, repository, event, maupun resource. 
+Akibatnya, kode sulit untuk dibaca ulang, susah untuk di-maintenance dan sangat rawan error ketika ada perubahan kebutuhan.
+
+Di project ini, saya banyak belajar untuk:
+
+Memisahkan logic bisnis ke dalam Service & Repository, sehingga controller hanya berperan sebagai penghubung.
+Menerapkan Event & Listener untuk menangani proses yang sifatnya async (seperti email notifikasi) agar lebih bersih dan scalable.
+Menggunakan API Resource untuk merapikan response JSON agar konsisten.
+Menggunakan Cache & Pagination supaya lebih efisien saat data diakses.
+Menggunakan Media Library untuk mengelola file upload agar lebih terstruktur.
+
+Perubahan cara kerja ini awalnya cukup sulit karena saya harus belajar ulang tentang arsitektur aplikasi yang benar. 
+di hari pertama saya banyak belajar lewat Youtube, Google, maupun AI. tapi disini saya bisa menjadi banyak tau dan belajar bahwa menerapkan struktur yang clean itu penting.
+
+Intruksi Penggunaan Test Project Backend Laravel Menggunakan Postman.
+1. Clone Repository dari GitHub
+   	- git clone https://github.com/username/nama-repo.git
+	- cd nama-repo
+
+2. Install Dependencies
+	- Install Dependencies
+	- php artisan key:generate
+	- php artisan migrate
+	- php artisan queue:work
+	- php artisan serve
+	- http://127.0.0.1:8000/
+
+3. Testing Via Postman
+	A. Register
+	   - POST : http://127.0.0.1:8000/api/register
+	   - Authorization = No Auth
+	   - Headers : Accept: Application/json
+	   - Body -> form-data: 
+		- name: yourname
+		- email: youremail
+		- password: yourpassword
+		- password_confirmed: yourpassword
+	   - Send
+	   - Dapat Email Verifikasi Email sesuai dengan Email yang dimasukan. Buka Email -> Verify -> terverivikasi
+	   
+	B. Login
+	   - POST : http://127.0.0.1:8000/api/login
+ 	   - Authorization = No Auth
+	   - Headers : Accept: Application/json
+	   - Body -> form-data: 
+		- name: yourname
+		- email: youremail
+           - Send -> Login Success
+	   - Dapet Response -> Copy access_token
+
+	C. Logout
+	   - POST : http://127.0.0.1:8000/api/login
+ 	   - Authorization = Bearer Token -> Paste Token yang didapat saat login
+	   - Send -> Response -> "Category created successfully"
+
+
+	E. Categories
+	   1. ADD/Create Category
+		- POST : http://127.0.0.1:8000/api/categories
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json 
+		- Body -> form-data: 
+		    - category_name: your category name
+		- Send -> Response -> "Category created successfully"
+
+	   2. Get All Data Category yang ada
+		- GET : http://127.0.0.1:8000/api/categories
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json 
+		- Send
+
+	   3. Get Data By ID
+		- GET : http://127.0.0.1:8000/api/categories/{id category}
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json 
+		- Send 
+
+	   4. Update Data
+		- PUT: http://127.0.0.1:8000/api/categories/{id category}
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json
+		- Body -> raw (Pilih Json) -> lalu masukan dibawah ini
+		    - {
+        		"category_name": "DATA BARU"
+		      }
+		- Send 
+
+	   5. Delete data (Soft DELETE)
+		- DELETE : http://127.0.0.1:8000/api/categories/{id category}
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json
+		- Send 
+	F. Post
+	   1. ADD/Create Post
+		- POST : http://127.0.0.1:8000/api/posts/
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json & Authorization: Bearer
+		- Body -> form-data: 
+		    - title_post: your title post name
+		    - content_ post: your content post name
+ 		    - category_id: your category id
+		    - cover: file : your image file
+		- Send -> Response -> "Post created successfully"
+
+	   2. Get All Data Post yang ada
+		- GET : http://127.0.0.1:8000/api/posts/
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json & Authorization: Bearer
+		- Send 
+
+	   3. Get Data Post By ID
+		- GET : http://127.0.0.1:8000/api/posts/{id category}
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json & Authorization: Bearer
+		- Send 
+
+	   4. Update Data Post
+		- POST : http://127.0.0.1:8000/api/posts/{id category}
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json
+		- Body -> form-data -> lalu masukan dibawah ini
+		    - _method : PUT
+		    - title_post: your title post name
+		    - content_ post: your content post name
+ 		    - category_id: your category id
+		    - cover: file : your image file
+		- Send 
+
+	   5. Delete data Post (Soft DELETE)
+		- DELETE : http://127.0.0.1:8000/api/posts/{id category}
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Accept: Application/json & Content-type: Application/json
+		- Send 
+
+	G. Bookmark
+	   1. Get All Data Bookmarked Post yang ada punya user yang login
+		- GET : http://127.0.0.1:8000/api/bookmarks
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Authorization: Bearer
+		- Send
+
+	   2. Bookmarked & Unbookmarked
+		- POST : http://127.0.0.1:8000/api/bookmarks/{posts id}
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Authorization: Bearer
+		- Send (Lakukan 2x untuk UnBookmark)
+
+	F. User Profile
+	   1. Get User Profile
+		- GET : http://127.0.0.1:8000/api/user/profile/
+		- Authorization = Bearer Token -> Paste Token yang didapat saat login
+		- Headers : Authorization: Bearer
+
+	   2. Forgot Password
+		- POST : http://127.0.0.1:8000/api/password/forgot
+		- Dilakukan pada saat tidak login/sudah logout.
+		- Body -> Raw -> Json -> letakan json 
+		{
+  			"email": "your email"
+		}
+
